@@ -56,3 +56,31 @@ describe("setLocaleValue", () => {
     await expect(setLocaleValue(dir, "xx", "k", "v")).rejects.toThrow();
   });
 });
+
+describe("setLocaleValue flat layout preservation", () => {
+  let dir: string;
+  beforeEach(async () => {
+    dir = await mkdtemp(path.join(tmpdir(), "ll-flat-"));
+    await mkdir(path.join(dir, "locales"), { recursive: true });
+    await writeFile(path.join(dir, "locales", "fr.json"), JSON.stringify({ "greeting.hello": "Bonjour", "nav.home": "Accueil" }, null, 2));
+  });
+  afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+
+  it("keeps flat keys flat and preserves order", async () => {
+    await setLocaleValue(dir, "fr", "nav.home", "Accueil!");
+    const raw = JSON.parse(await readFile(path.join(dir, "locales", "fr.json"), "utf8"));
+    expect(Object.keys(raw)).toEqual(["greeting.hello", "nav.home"]);
+    expect(raw["nav.home"]).toBe("Accueil!");
+  });
+  it("appends new flat key at end", async () => {
+    await setLocaleValue(dir, "fr", "errors.notFound", "Introuvable");
+    const raw = JSON.parse(await readFile(path.join(dir, "locales", "fr.json"), "utf8"));
+    expect(Object.keys(raw)).toEqual(["greeting.hello", "nav.home", "errors.notFound"]);
+  });
+  it("removes key cleanly from flat file", async () => {
+    await setLocaleValue(dir, "fr", "nav.home", "");
+    const raw = JSON.parse(await readFile(path.join(dir, "locales", "fr.json"), "utf8"));
+    expect(raw["nav.home"]).toBeUndefined();
+    expect(Object.keys(raw)).toEqual(["greeting.hello"]);
+  });
+});

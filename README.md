@@ -133,7 +133,11 @@ import {
 - `buildLedger(root, options)` — load locales, normalize keys, compute missing/unused/stale status
 - `diffLocales(root, a, b)` — side-by-side diff with missing/changed flags
 - `copyKey/copyValue/copyJsonSnippet` — one-click copy snippets
-- `setLocaleValue(root, locale, key, value)` — inline edit with save-back
+- `setLocaleValue(root, locale, key, value)` — inline edit with save-back.
+  Save-back preserves the original layout: flat files (top-level keys containing
+  dots) are written back as flat keys in their original order (new keys appended),
+  while nested files are re-nested. JSON is written with 2-space indent; YAML is
+  dumped with `js-yaml`.
 - `proposeEdits(root, options)` — heuristic (or LLM-hook) proposals
 - `acceptProposal(root, proposal)` / `rejectProposal(...)` — accept/reject with file write
 

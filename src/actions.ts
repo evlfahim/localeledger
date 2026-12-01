@@ -88,8 +88,27 @@ export async function setLocaleValue(
   const nk = normalizeKey(key);
   if (value === "") delete flat[nk];
   else flat[nk] = value;
-  const nested = unflatten(flat);
-  const out = ext === ".json" ? JSON.stringify(nested, null, 2) + "\n" : yaml.dump(nested, { lineWidth: 120 });
+  // Preserve the original layout: if the file was flat (all top-level keys
+  // contain dots, or no nested objects), write back a flat object with the
+  // original key order; otherwise write nested.
+  const topKeys = Object.keys(parsed ?? {});
+  const isFlat = topKeys.length > 0 && topKeys.every((k) => k.includes("."));
+  let out: string;
+  if (isFlat) {
+    const ordered: Record<string, string> = {};
+    const seen = new Set<string>();
+    for (const k of topKeys) {
+      const nk2 = normalizeKey(k);
+      if (flat[nk2] !== undefined) { ordered[k] = flat[nk2]; seen.add(nk2); }
+    }
+    for (const [k, v] of Object.entries(flat)) {
+      if (!seen.has(k)) ordered[k] = v;
+    }
+    out = ext === ".json" ? JSON.stringify(ordered, null, 2) + "\n" : yaml.dump(ordered, { lineWidth: 120 });
+  } else {
+    const nested = unflatten(flat);
+    out = ext === ".json" ? JSON.stringify(nested, null, 2) + "\n" : yaml.dump(nested, { lineWidth: 120 });
+  }
   await writeFile(filePath, out, "utf8");
   return { locale, key: nk, value, path: filePath };
 }
