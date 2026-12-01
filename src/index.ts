@@ -21,3 +21,6 @@ export type { Ledger, LedgerEntry, LedgerOptions, LocaleFile } from "./ledger.js
 
 export { diffLocales } from "./diff.js";
 export type { LocaleDiff, DiffEntry, DiffStatus, DiffOptions } from "./diff.js";
+
+export { copyKey, copyValue, copyJsonSnippet, setLocaleValue } from "./actions.js";
+export type { CopySnippetOptions, EditResult } from "./actions.js";
