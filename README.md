@@ -1,32 +1,42 @@
 # LocaleLedger
 
-A local-first i18n ledger: statically maps every translation key to its code usages, shows per-locale diffs and stale keys, and lets you copy/edit or accept AI-proposed edits in one click. The core engine is UI-agnostic (pure TypeScript, no DOM/VS Code imports) so it can later ship as a VS Code plugin.
+**A local-first i18n ledger: statically maps every translation key to its code usages, shows per-locale diffs and stale keys, and lets you copy/edit or accept AI-proposed edits in one click.**
+
+![LocaleLedger desktop](docs/screenshots/desktop.png)
+
+![LocaleLedger mobile](docs/screenshots/mobile.png)
+
+## Why LocaleLedger?
+
+| Tool | What it is | Where LocaleLedger wins |
+| --- | --- | --- |
+| i18n-tasks | Ruby-centric, CLI-only | Language-agnostic (JS/TS, Python, Ruby, Swift), local-first web UI with one-click copy/edit and proposed edits |
+| Crowdin / Lokalise / Tolgee | Cloud-first, heavy | Runs entirely on your machine — no accounts, no paid services, no network |
+| flutter_translate / i18n_extension | Runtime libraries | LocaleLedger is a ledger: it tracks key health (missing/unused/stale) and ties keys to code locations |
+| BartyCrouch/i18n_extension | File-sync only | LocaleLedger adds locale diffs, stale-key detection and proposed edits per key |
 
 ## Features
 
-- Static scan of source files for `t()`/`i18n` key usages (JS/TS, Python, Ruby, Swift) with `file:line` references
-- Ledger view: every key with per-locale values, missing/unused/stale badges, and code-usage links
-- Locale diff view: side-by-side comparison of any two locales, including untranslated and changed keys
-- One-click copy (key, value, or JSON snippet) and inline edit of any locale value (writes back to the locale file)
-- Proposed edits: heuristic suggestions for missing/stale keys (optional LLM hook) with accept/reject
-- Stale-key detection: keys whose source string changed or whose usages disappeared
-- Local-first storage: JSON/YAML locale files in-repo, no cloud account
-- CLI + local web app sharing the same engine
-
-## Requirements
-
-- Node.js >= 20
-- npm (or pnpm/yarn)
+- **Static scan** of source files for `t()`/`i18n` key usages (JS/TS, Python, Ruby, Swift) with `file:line` references
+- **Ledger view**: every key with per-locale values, missing/unused/stale badges, and code-usage links
+- **Locale diff view**: side-by-side comparison of any two locales, including untranslated and changed keys
+- **One-click copy** (key, value, or JSON snippet) and **inline edit** of any locale value (writes back to the locale file)
+- **Proposed edits**: heuristic suggestions for missing/stale keys (optional LLM hook) with accept/reject
+- **Stale-key detection**: keys whose source string changed or whose usages disappeared
+- **Local-first storage**: JSON/YAML locale files in-repo, no cloud account
+- **CLI + local web app** sharing the same engine
 
 ## Install
+
+Requires Node.js >= 20.
 
 ```sh
 npm install
 ```
 
-## Quick start
+## Run
 
-Run the CLI against the bundled sample app:
+CLI against the bundled sample app:
 
 ```sh
 npm run cli -- scan --root fixtures/sample-app
@@ -36,7 +46,7 @@ npm run cli -- stale --root fixtures/sample-app
 npm run cli -- propose --root fixtures/sample-app
 ```
 
-Run the web app (builds the frontend, then serves API + static files):
+Web app (builds the frontend, then serves API + static files):
 
 ```sh
 npm run build:web
@@ -44,11 +54,19 @@ npm run serve
 # open http://localhost:8787
 ```
 
-For development with hot reload:
+Development with hot reload:
 
 ```sh
 npm run dev        # API server on :8787 (tsx watch)
 npm run web        # Vite dev server with /api proxy
+```
+
+## Tests
+
+```sh
+npm test            # vitest run
+npm run typecheck   # tsc --noEmit
+npm run build       # tsc -> dist/
 ```
 
 ## CLI
@@ -73,14 +91,6 @@ Options:
   --accept                Apply proposed edits (writes locale files)
   --dry-run, --preview    Preview proposals without writing files (with --accept)
   --help                  Show help
-```
-
-Examples:
-
-```sh
-node dist/cli.js ledger --root fixtures/sample-app --json
-node dist/cli.js propose --root fixtures/sample-app --accept --dry-run   # preview only
-node dist/cli.js propose --root fixtures/sample-app --accept                # write back
 ```
 
 ## Configuring locales
@@ -156,15 +166,6 @@ The extension is a thin wrapper around the same engine:
 3. Keep the engine dependency-free so the extension bundles cleanly (e.g. with esbuild).
 
 No engine changes are required — the plugin is a thin wrapper that imports the same functions.
-
-## Development
-
-```sh
-npm run typecheck   # tsc --noEmit
-npm test            # vitest run
-npm run build       # tsc -> dist/
-npm run build:web   # vite build -> web/dist/
-```
 
 ## Project layout
 
