@@ -33,3 +33,40 @@ describe("diffLocales", () => {
     await expect(diffLocales(FIXTURE, "en", "xx")).rejects.toThrow(/xx/);
   });
 });
+
+describe("diffLocales edge cases", () => {
+  it("marks keys missing in both locales", async () => {
+    const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const dir = await mkdtemp(path.join(tmpdir(), "ll-diff-"));
+    try {
+      await mkdir(path.join(dir, "locales"), { recursive: true });
+      await writeFile(path.join(dir, "locales", "en.json"), JSON.stringify({ k: "v" }));
+      await writeFile(path.join(dir, "locales", "de.json"), JSON.stringify({ other: "x" }));
+      const diff = await diffLocales(dir, "en", "de", { sourceLocale: "en" });
+      const byKey = Object.fromEntries(diff.entries.map((e) => [e.key, e]));
+      expect(byKey["k"].status).toBe("missing-b");
+      expect(byKey["other"].status).toBe("missing-a");
+      expect(diff.summary.missingB).toBe(1);
+      expect(diff.summary.missingA).toBe(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("marks identical values as same", async () => {
+    const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const dir = await mkdtemp(path.join(tmpdir(), "ll-diff2-"));
+    try {
+      await mkdir(path.join(dir, "locales"), { recursive: true });
+      await writeFile(path.join(dir, "locales", "en.json"), JSON.stringify({ k: "same" }));
+      await writeFile(path.join(dir, "locales", "de.json"), JSON.stringify({ k: "same" }));
+      const diff = await diffLocales(dir, "en", "de", { sourceLocale: "en" });
+      expect(diff.entries[0].status).toBe("same");
+      expect(diff.summary.same).toBe(1);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});

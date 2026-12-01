@@ -78,3 +78,24 @@ describe("acceptProposal / rejectProposal", () => {
     expect(after).toBe(before);
   });
 });
+
+describe("proposeEdits edge cases", () => {
+  let dir: string;
+  beforeEach(async () => { dir = await makeProject(); });
+  afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
+
+  it("filters proposals by keys option", async () => {
+    const proposals = await proposeEdits(dir, { keys: ["farewell"] });
+    expect(proposals.every((p) => p.key === "farewell")).toBe(true);
+  });
+
+  it("proposes stale source-locale majority-vote when source is missing", async () => {
+    const { writeFile: wf, readFile: rf } = await import("node:fs/promises");
+    await wf(path.join(dir, "locales", "en.json"), JSON.stringify({ greeting: "Hello", farewell: "", unused: "Old" }));
+    await wf(path.join(dir, "locales", "de.json"), JSON.stringify({ greeting: "Hallo", farewell: "Tschüss" }));
+    const proposals = await proposeEdits(dir);
+    const p = proposals.find((x) => x.key === "farewell" && x.locale === "en");
+    expect(p).toBeDefined();
+    expect(p!.value).toBe("Tschüss");
+  });
+});
