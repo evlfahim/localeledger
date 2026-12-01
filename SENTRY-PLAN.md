@@ -34,6 +34,6 @@ VS Code extension: the core engine (scan, diff, stale-detection, propose) is a p
 - [x] 5. Implement one-click copy/edit actions: copy key/value/JSON, inline edit of a locale value with save-back to the locale file
 - [x] 6. Implement proposed-edit engine: heuristic suggestions for missing/stale keys (and optional LLM hook), accept/reject with file write
 - [x] 7. Build local web app (React + Vite): ledger table, locale diff view, edit/copy/propose UI, all driven by the core engine
-- [ ] 8. Add CLI wrapper (locale-ledger scan/diff/stale/propose) reusing the same engine
+- [x] 8. Add CLI wrapper (locale-ledger scan/diff/stale/propose) reusing the same engine
 - [ ] 9. Write tests for scanner, ledger, diff, stale detection and propose; run full suite green
 - [ ] 10. Add README: how to run the web app and CLI, how to configure locales, and how to turn the core into a VS Code plugin (thin wrapper, same engine)
