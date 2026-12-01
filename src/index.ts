@@ -18,3 +18,6 @@ export type { KeyUsage as ScannerKeyUsage, ScanResult as ScannerScanResult } fro
 
 export { buildLedger, loadLocales, loadLocaleFile, normalizeKey } from "./ledger.js";
 export type { Ledger, LedgerEntry, LedgerOptions, LocaleFile } from "./ledger.js";
+
+export { diffLocales } from "./diff.js";
+export type { LocaleDiff, DiffEntry, DiffStatus, DiffOptions } from "./diff.js";
