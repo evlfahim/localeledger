@@ -67,8 +67,8 @@ Options:
   --root <dir>            Project root (default: cwd)
   --locales-dir <dir>     Locale directory relative to root (default: locales)
   --source-locale <code>  Source locale (default: en)
-  --locale-a <code>       First locale for diff
-  --locale-b <code>       Second locale for diff
+  --locale-a <code>       First locale for diff (default: source locale)
+  --locale-b <code>       Second locale for diff (default: first non-source locale)
   --json                  Machine-readable output
   --accept                Apply proposed edits (writes locale files)
   --help                  Show help
@@ -111,7 +111,7 @@ The web app is a React + Vite frontend served by a zero-dependency Node HTTP ser
 - `GET /api/ledger?root=<dir>` — ledger data
 - `GET /api/diff?root=<dir>&a=<loc>&b=<loc>` — locale diff
 - `GET /api/propose?root=<dir>` — proposed edits
-- `POST /api/copy` — copy key/value/JSON snippet
+- `GET /api/copy?root=<dir>&key=<key>&kind=key|value|json&locale=<loc>` — copy key/value/JSON snippet (query params)
 - `POST /api/edit` — inline edit of a locale value (writes back)
 - `POST /api/accept` / `POST /api/reject` — accept/reject a proposal
 
