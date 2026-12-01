@@ -102,7 +102,7 @@ my-app/
 - The source locale is the reference for missing/stale detection (default `en`, override with `--source-locale`).
 - Keys are normalized (dots/dashes/spaces treated as equivalent).
 - Scanner skips `node_modules`, hidden directories and build output.
-- Stale keys: keys with no code usages, missing source value, empty source value, or missing in some locales.
+- Stale keys: keys with no code usages, or with a missing/empty source-locale value. Keys missing in non-source locales are reported separately as `missingLocales` (not stale).
 
 ## Web app
 
