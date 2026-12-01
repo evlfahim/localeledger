@@ -1,11 +1,5 @@
 export const VERSION = "0.1.0";
 
-export interface LocaleFile {
-  locale: string;
-  path: string;
-  values: Record<string, string>;
-}
-
 export interface KeyUsage {
   key: string;
   file: string;
@@ -21,3 +15,6 @@ export interface ScanResult {
 
 export { scanProject, extractUsages } from "./scanner.js";
 export type { KeyUsage as ScannerKeyUsage, ScanResult as ScannerScanResult } from "./scanner.js";
+
+export { buildLedger, loadLocales, loadLocaleFile, normalizeKey } from "./ledger.js";
+export type { Ledger, LedgerEntry, LedgerOptions, LocaleFile } from "./ledger.js";
