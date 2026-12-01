@@ -14,5 +14,10 @@ export interface KeyUsage {
 }
 
 export interface ScanResult {
+  root: string;
   usages: KeyUsage[];
+  byKey: Record<string, KeyUsage[]>;
 }
+
+export { scanProject, extractUsages } from "./scanner.js";
+export type { KeyUsage as ScannerKeyUsage, ScanResult as ScannerScanResult } from "./scanner.js";

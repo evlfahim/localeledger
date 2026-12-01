@@ -28,7 +28,7 @@ VS Code extension: the core engine (scan, diff, stale-detection, propose) is a p
 
 ## Steps
 - [x] 1. Scaffold TypeScript project (pnpm/npm, tsconfig, vitest) and add a sample fixture repo with locale files and code usages
-- [ ] 2. Implement key scanner: parse source files for t()/i18n calls and emit key -> file:line usage map
+- [x] 2. Implement key scanner: parse source files for t()/i18n calls and emit key -> file:line usage map
 - [ ] 3. Implement ledger model: load locale files, normalize keys, compute missing/unused/stale status per key
 - [ ] 4. Implement locale diff engine: compare two locales side by side, flag missing and changed keys
 - [ ] 5. Implement one-click copy/edit actions: copy key/value/JSON, inline edit of a locale value with save-back to the locale file

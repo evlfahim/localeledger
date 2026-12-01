@@ -1,0 +1,3 @@
+- 2026-12-01 23:24 Step 1 done: Scaffolded TypeScript project (npm, tsconfig ES2022/bundler, vitest) with src/index.ts placeholder core types, smoke test, and a sample fixture app under fixtures/sample-app/ (en/de/fr JSON locales, TS/Python/Ruby/Swift source files with t() usages, README). typecheck and vitest run green.
+
+- 2026-12-01 23:35 Step 2 done: Implemented src/scanner.ts — walks project tree (skips node_modules/.git/dist/etc.), extracts t()/i18n.t()/$t()/tc()/tct() calls with file:line and language for TS/JS/Python/Ruby/Swift, returns ScanResult { root, usages, byKey }. Tests in test/scanner.test.ts (5 passing). typecheck green.
