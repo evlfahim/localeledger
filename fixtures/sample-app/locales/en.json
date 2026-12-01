@@ -1,0 +1,9 @@
+{
+  "greeting.hello": "Hello, {name}!",
+  "greeting.farewell": "Goodbye",
+  "nav.home": "Home",
+  "nav.settings": "Settings",
+  "errors.notFound": "Page not found",
+  "errors.network": "Network error",
+  "unused.legacy": "Legacy key"
+}

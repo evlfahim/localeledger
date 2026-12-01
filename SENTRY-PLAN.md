@@ -27,7 +27,7 @@ TypeScript + Node (core engine), React + Vite for the local web app, vitest for 
 VS Code extension: the core engine (scan, diff, stale-detection, propose) is a pure TypeScript package with no DOM/VS Code imports; the extension is a thin wrapper exposing a sidebar webview and commands (Open ledger, Copy key, Accept proposed edit) that call the same engine
 
 ## Steps
-- [ ] 1. Scaffold TypeScript project (pnpm/npm, tsconfig, vitest) and add a sample fixture repo with locale files and code usages
+- [x] 1. Scaffold TypeScript project (pnpm/npm, tsconfig, vitest) and add a sample fixture repo with locale files and code usages
 - [ ] 2. Implement key scanner: parse source files for t()/i18n calls and emit key -> file:line usage map
 - [ ] 3. Implement ledger model: load locale files, normalize keys, compute missing/unused/stale status per key
 - [ ] 4. Implement locale diff engine: compare two locales side by side, flag missing and changed keys

@@ -1,0 +1,21 @@
+{
+  "name": "locale-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first i18n ledger: maps every translation key to code usages, shows per-locale diffs and stale keys.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}

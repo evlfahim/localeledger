@@ -1,0 +1,7 @@
+{
+  "greeting.hello": "Hallo, {name}!",
+  "greeting.farewell": "Auf Wiedersehen",
+  "nav.home": "Startseite",
+  "nav.settings": "Einstellungen",
+  "errors.notFound": "Seite nicht gefunden"
+}

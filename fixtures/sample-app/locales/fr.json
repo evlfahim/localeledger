@@ -1,0 +1,6 @@
+{
+  "greeting.hello": "Bonjour, {name} !",
+  "nav.home": "Accueil",
+  "errors.notFound": "Page introuvable",
+  "unused.legacy": "Ancienne clé"
+}
