@@ -24,3 +24,6 @@ export type { LocaleDiff, DiffEntry, DiffStatus, DiffOptions } from "./diff.js";
 
 export { copyKey, copyValue, copyJsonSnippet, setLocaleValue } from "./actions.js";
 export type { CopySnippetOptions, EditResult } from "./actions.js";
+
+export { proposeEdits, acceptProposal, rejectProposal } from "./propose.js";
+export type { Proposal, ProposalAction, ProposalSource, ProposeOptions, AcceptResult } from "./propose.js";
