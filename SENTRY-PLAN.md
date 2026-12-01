@@ -40,4 +40,4 @@ VS Code extension: the core engine (scan, diff, stale-detection, propose) is a p
 - [x] 11. Preserve original locale file formatting/flat key layout on save-back (or at least document/offer a flat-preserving mode)
 - [x] 12. Align README stale-key definition with buildLedger behavior (or make stale include missing-locale keys)
 - [x] 13. Fix README API method docs (GET /api/copy vs POST) and document CLI diff default locale-b
-- [ ] 14. Add a dry-run/preview flag for propose --accept so fixtures and user files are not rewritten without confirmation
+- [x] 14. Add a dry-run/preview flag for propose --accept so fixtures and user files are not rewritten without confirmation

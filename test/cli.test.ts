@@ -29,3 +29,13 @@ describe("CLI", () => {
     expect(arr.length).toBeGreaterThan(0);
   });
 });
+
+describe("CLI propose --dry-run", () => {
+  it("prints preview and does not modify fixture files", () => {
+    const before = execFileSync("git", ["status", "--porcelain", "fixtures/sample-app"], { cwd: root, encoding: "utf8" });
+    const out = cli(["propose", "--root", fixture, "--accept", "--dry-run"]);
+    expect(out).toContain("Dry run");
+    const after = execFileSync("git", ["status", "--porcelain", "fixtures/sample-app"], { cwd: root, encoding: "utf8" });
+    expect(after).toBe(before);
+  });
+});

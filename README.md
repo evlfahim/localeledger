@@ -61,7 +61,7 @@ Commands:
   ledger    Show the ledger (keys, per-locale values, status)
   diff      Compare two locales side by side
   stale     List stale keys
-  propose   Propose edits for missing/stale keys (--accept to write back)
+  propose   Propose edits for missing/stale keys (--accept to write back, --dry-run/--preview to preview)
 
 Options:
   --root <dir>            Project root (default: cwd)
@@ -71,6 +71,7 @@ Options:
   --locale-b <code>       Second locale for diff (default: first non-source locale)
   --json                  Machine-readable output
   --accept                Apply proposed edits (writes locale files)
+  --dry-run, --preview    Preview proposals without writing files (with --accept)
   --help                  Show help
 ```
 
@@ -78,7 +79,8 @@ Examples:
 
 ```sh
 node dist/cli.js ledger --root fixtures/sample-app --json
-node dist/cli.js propose --root fixtures/sample-app --accept
+node dist/cli.js propose --root fixtures/sample-app --accept --dry-run   # preview only
+node dist/cli.js propose --root fixtures/sample-app --accept                # write back
 ```
 
 ## Configuring locales

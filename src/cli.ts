@@ -14,6 +14,7 @@ interface CliArgs {
   localeB?: string;
   json: boolean;
   accept: boolean;
+  dryRun: boolean;
   help: boolean;
 }
 
@@ -25,6 +26,7 @@ function parseArgs(argv: string[]): CliArgs {
     sourceLocale: "en",
     json: false,
     accept: false,
+    dryRun: false,
     help: false,
   };
   const rest = [...argv];
@@ -42,6 +44,7 @@ function parseArgs(argv: string[]): CliArgs {
       case "--locale-b": args.localeB = next(); break;
       case "--json": args.json = true; break;
       case "--accept": args.accept = true; break;
+      case "--dry-run": case "--preview": args.dryRun = true; break;
       case "--help": case "-h": args.help = true; break;
       default:
         if (a.startsWith("--root=")) args.root = a.slice(7);
@@ -74,6 +77,7 @@ Options:
   --locale-b <l>        Second locale for diff (default: first non-source locale)
   --json                Machine-readable JSON output
   --accept              Apply proposals (propose command)
+  --dry-run, --preview  Preview proposals without writing files (with --accept)
   -h, --help            Show this help
 `;
 
@@ -144,6 +148,13 @@ async function cmdPropose(args: CliArgs) {
   if (proposals.length === 0) { console.log("No proposals."); return; }
   for (const p of proposals) {
     console.log(`${p.action === "remove" ? "remove" : "set"} ${p.key}${p.locale ? ` (${p.locale})` : ""}: ${p.action === "remove" ? "" : `"${p.value}"`} — ${p.reason} [${p.source}]`);
+  }
+  if (args.dryRun) {
+    console.log(`\nDry run: would apply ${proposals.length} proposal(s) (no files written).`);
+    for (const p of proposals) {
+      console.log(`  ${p.action === "remove" ? "remove" : "set"} ${p.key}${p.locale ? ` (${p.locale})` : ""}${p.action === "remove" ? "" : ` = "${p.value}"`}`);
+    }
+    return;
   }
   if (args.accept) {
     for (const p of proposals) {
